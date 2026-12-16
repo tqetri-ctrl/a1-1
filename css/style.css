@@ -231,7 +231,9 @@ textarea { resize: vertical; }
 .input-invalid { border-color: var(--color-error); }
 .field-error { min-height: 1.5em; margin: .2rem 0 var(--space-1); color: var(--color-error); font-size: .85rem; }
 form .button { width: 100%; }
-.form-success { color: var(--color-success); text-align: center; }
+.form-status { color: var(--color-success); text-align: center; }
+.form-status.failed { color: var(--color-error); }
+form .button:disabled { opacity: .6; cursor: wait; }
 
 .site-footer { border-top: 1px solid var(--color-border); padding-block: var(--space-3); }
 .footer { display: flex; justify-content: space-between; align-items: center; }

@@ -34,7 +34,7 @@ js/nav.js           햄버거 메뉴, 헤더, 스크롤 탑
 js/reveal.js        스크롤 애니메이션, 타이핑 효과
 js/tabs.js          경력 / 학력·교육 탭
 js/projects.js      GitHub API 연동
-js/form.js          문의 폼 검증
+js/form.js          문의 폼 검증과 전송 (Formspree)
 js/case-data.js     컨설팅·심사 사례 데이터
 js/cases.js         사례 카드, 분류 필터, 상세 화면
 js/slider.js        개발 프로젝트 화면 슬라이드
@@ -65,10 +65,10 @@ node --test
 | 스크롤 탑 버튼 | 스크롤 **300px** 이상에서 표시 |
 | 스크롤 애니메이션 | Intersection Observer, threshold **0.2** |
 | 다크 모드 유지 | `localStorage`의 `theme` 값 |
-| 폼 | 필수값·이메일 형식 검증, 필드 아래 에러, 성공 메시지 |
+| 폼 | 필수값·이메일 형식 검증, 필드 아래 에러, Formspree로 전송, 전송 중·성공·실패 표시 |
 | API | `GET /users/tqetri-ctrl/repos`, 로딩·성공·에러(재시도)·빈 상태 |
 | 코드 규칙 | `defer` 사용. `var`·`onclick`·인라인 스타일 미사용 |
-| 보너스 | 언어 필터, 타이핑 효과, `prefers-color-scheme` 감지 (폼 실제 전송은 미구현) |
+| 보너스 | 언어 필터, 타이핑 효과, `prefers-color-scheme` 감지, 폼 실제 전송(Formspree) |
 
 ## 과제 목표 설명
 
@@ -167,7 +167,7 @@ renderProjects();
 | 테마 버튼 클릭 | `themeState` | `renderTheme` | 전체 색상 |
 | 햄버거 클릭 | `navState` | `renderMenu` | 메뉴 열림·닫힘 |
 | API 응답, 언어 필터 클릭 | `projectState` | `renderProjects` | 저장소 영역 |
-| 폼 입력·제출 | `formState` | `renderForm` | 에러·성공 메시지 |
+| 폼 입력·제출, 전송 응답 | `formState` | `renderForm` | 에러 메시지, 전송 상태, 버튼 |
 | 분류 필터 클릭 | `caseState` | `renderCases` | 사례 카드 목록 |
 | 이력 탭 클릭 | `tabState` | `renderTabs` | 타임라인 |
 
@@ -191,6 +191,7 @@ renderProjects();
 | 에러와 재시도 | Console에서 `projectState.status = 'error'; renderProjects();` 실행 후 "다시 시도" 클릭 |
 | 실제 요청 실패 | Network 요청 차단에 `api.github.com`을 추가하고 새로고침 |
 | 폼 검증 | 빈 채로 제출, 이메일에 `a@b`를 입력 |
+| 전송 실패 | Network 요청 차단에 `formspree.io`를 추가하고 제출 |
 
 ## 그 밖의 기능과 한계
 
@@ -198,5 +199,5 @@ renderProjects();
 - 개발 프로젝트 화면 슬라이드: 4초 자동 넘김, 이전·다음·일시정지, 손가락 넘김
 - 보유 자격, 강의 경력, 개발 방식(사용자 스토리 → 테스트 케이스 → TDD → 검토) 소개
 - 동작 줄이기(`prefers-reduced-motion`) 설정에서는 애니메이션과 자동 넘김을 끔
-- 문의 폼은 데모입니다. 성공 메시지만 보여주고 메일은 보내지 않습니다.
+- 문의 폼에 입력한 내용은 Formspree를 거쳐 메일로 전달됩니다. 무료 요금제에는 월 전송 횟수 제한이 있습니다.
 - GitHub API 응답을 저장하지 않으므로 새로고침할 때마다 요청합니다.
