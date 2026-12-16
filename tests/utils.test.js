@@ -38,9 +38,9 @@ test('validateContact', () => {
   assert.deepEqual(u.validateContact({ name: 'n', email: 'a@b.com', message: 'm' }), {});
 });
 
-test('visibleRepos drops empty and hidden repositories', () => {
-  const repos = [{ name: 'a', size: 0 }, { name: 'farmfarm', size: 2 }, { name: 'b', size: 5 }];
-  assert.deepEqual(u.visibleRepos(repos).map(({ name }) => name), ['b']);
+test('visibleRepos keeps only non-empty featured repositories', () => {
+  const repos = [{ name: 'a1-2', size: 3 }, { name: 'sinwoo', size: 5 }, { name: 'mi3', size: 0 }, { name: 'a1-1', size: 2 }];
+  assert.deepEqual(u.visibleRepos(repos).map(({ name }) => name), ['sinwoo', 'a1-1']);
 });
 
 test('filterCases', () => {

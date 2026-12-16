@@ -93,8 +93,13 @@ section { scroll-margin-top: var(--header-height); }
 .globe { position: absolute; width: 520px; aspect-ratio: 1; left: -240px; top: 12%; border-radius: 50%; background: radial-gradient(circle, var(--globe) 1px, transparent 1.7px) 0 0 / 11px 11px; mask-image: radial-gradient(circle at 65% 40%, #000 10%, rgb(0 0 0 / .25) 55%, transparent 70%); opacity: .55; animation: drift 30s linear infinite; }
 .hero-content { position: relative; max-width: 640px; }
 .eyebrow { color: var(--color-heading); font-weight: 700; letter-spacing: .04em; }
-.typing { min-height: 1.7em; font-size: 1.25rem; font-weight: 500; }
-.lead { color: var(--color-muted); }
+.typing { min-height: 3.4em; font-size: 1.25rem; font-weight: 500; word-break: keep-all; }
+.lead { color: var(--color-muted); word-break: keep-all; }
+.proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.proofs a { display: flex; flex-direction: column; height: 100%; padding: var(--space-2) var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-muted); font-size: .85rem; text-decoration: none; word-break: keep-all; transition: border-color .2s; }
+.proofs a:hover { border-color: var(--color-accent); }
+.proofs strong { color: var(--color-accent); font-size: 1.6rem; }
+#pal { scroll-margin-top: calc(var(--header-height) + var(--space-2)); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-3); }
 
 .button { display: inline-block; padding: .7rem 1.6rem; border: 1px solid var(--color-accent); border-radius: var(--radius-btn); background: transparent; color: var(--color-heading); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, background-color .2s, color .2s; }
@@ -265,6 +270,7 @@ form .button:disabled { opacity: .6; cursor: wait; }
 @media (min-width: 768px) {
   .credentials { grid-template-columns: 1fr 1fr; }
   h1 { font-size: 3.2rem; }
+  .typing { min-height: 1.7em; }
   h2 { font-size: 2.3rem; }
   .menu-toggle { display: none; }
   .nav-menu { display: flex; position: static; gap: var(--space-3); margin-left: auto; margin-right: var(--space-3); padding: 0; background: transparent; }

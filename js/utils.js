@@ -19,9 +19,9 @@ const getLanguages = (repos) => ['All', ...new Set(repos.map(({ language }) => l
 
 const filterByLanguage = (repos, lang) => (lang === 'All' ? repos : repos.filter(({ language }) => language === lang));
 
-// 비어 있는 저장소(size 0)와 코드가 없는 안내용 저장소는 목록에서 뺀다
-const HIDDEN_REPOS = ['farmfarm'];
-const visibleRepos = (repos) => repos.filter(({ name, size }) => size > 0 && !HIDDEN_REPOS.includes(name));
+// 과정 실습 저장소까지 늘어놓지 않고 대표 저장소만 보인다. 비어 있으면(size 0) 뺀다
+const FEATURED_REPOS = ['sinwoo', 'mi3', 'a1-1'];
+const visibleRepos = (repos) => repos.filter(({ name, size }) => size > 0 && FEATURED_REPOS.includes(name));
 
 const filterCases = (cases, category) => (category === 'all' ? cases : cases.filter((item) => item.category === category));
 

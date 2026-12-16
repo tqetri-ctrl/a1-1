@@ -220,7 +220,7 @@ renderProjects();
 try {
   const response = await fetch(REPOS_URL);
   if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-  const repos = visibleRepos(await response.json());
+  const repos = visibleRepos(await response.json()); // FEATURED_REPOS에 적은 대표 저장소만 남긴다
   projectState.repos = repos;
   projectState.status = repos.length ? 'success' : 'empty';
 } catch (error) {
