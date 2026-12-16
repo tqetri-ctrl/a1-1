@@ -6,7 +6,7 @@ const caseState = { category: 'all', openedByClick: false };
 
 const caseCardHTML = ({ id, badge, tags, title, summary }) => `<article class="case-card">
   <a href="#case/${id}">
-    <span class="case-cover"><img src="images/cases/${id}.svg" alt="" loading="lazy"><span class="case-badge">${escapeHtml(badge)}</span></span>
+    <span class="case-cover"><img src="images/cases/${id}.svg" alt="${escapeHtml(title)} 표지 그림" loading="lazy"><span class="case-badge">${escapeHtml(badge)}</span></span>
     <span class="case-text">
       <span class="case-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</span>
       <strong>${escapeHtml(title)}</strong>
@@ -52,7 +52,7 @@ const showSheet = (stack, index) => {
 
 const caseDetailHTML = (item) => `
   <header class="case-hero">
-    <img src="images/cases/${item.id}.svg" alt="">
+    <img src="images/cases/${item.id}.svg" alt="${escapeHtml(item.title)} 배경 그림">
     <div>
       <p class="case-label">${escapeHtml(item.meta)}</p>
       <h2 id="case-title">${escapeHtml(item.title)}</h2>

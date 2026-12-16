@@ -17,6 +17,7 @@
   <script src="js/nav.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/tabs.js" defer></script>
+  <script src="js/projects.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/case-data.js" defer></script>
   <script src="js/cases.js" defer></script>
@@ -29,8 +30,9 @@
       <a class="logo" href="#hero">SH<span>.</span></a>
       <ul id="nav-menu" class="nav-menu">
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Areas</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
@@ -127,7 +129,7 @@
               <li><strong>ARCS Certified Assessor (ISO/IEC 33061)</strong><span>ARCS International, 2024</span></li>
               <li><strong>ISO/IEC 27001:2022 정보보안 심사원</strong><span>APCB, 2026</span></li>
               <li><strong>CMMI 심사원</strong><span>SW 개발 성숙도 심사</span></li>
-              <li><strong>ISO/IEC 29110 VSE 심사원 (Provisional)</strong><span>2022.07 – 2025.07</span></li>
+              <li><strong>ISO/IEC 29110 VSE 심사원</strong><span>소규모조직을 위한 SW개발 성숙도 심사</span></li>
               <li><strong>정보처리기사</strong><span>국가기술자격</span></li>
             </ul>
           </section>
@@ -140,7 +142,8 @@
               <li>요구사항 정의와 관리</li>
               <li>이슈 관리(Trac, Redmine)와 형상 관리(SVN, Git, GitLab)</li>
             </ul>
-            <p><strong>출강처</strong> ETRI, KIER, DGIST, JICA, 동신대학교, 대전정보문화산업진흥원, 한국클라우드컴퓨팅연구조합, 서울동부여성센터, 화학·철강 IT·계측기기 분야 기업 등</p>
+            <p><strong>출강처</strong> ETRI, KIER, DGIST, JICA, 동신대학교, 대전정보문화산업진흥원, 한국클라우드컴퓨팅연구조합, 서울동부여성센터, 화학·철강 IT·계측기기
+              분야 기업 등</p>
           </section>
         </div>
 
@@ -213,9 +216,24 @@
           </ol>
 
           <ol class="timeline" data-panel="education" hidden>
-            <li><article><time>2026.07 – 11</time><h3>코디세이 AI 네이티브 과정 수료</h3><p>우수 성적 이수 (대전정보문화산업진흥원)</p></article></li>
-            <li><article><time>2015.02</time><h3>공학석사 · 컴퓨터공학</h3><p>한밭대학교 정보통신전문대학원</p></article></li>
-            <li><article><time>학부</time><h3>정보전산학</h3><p>건양대학교</p></article></li>
+            <li>
+              <article><time>2026.07 – 11</time>
+                <h3>코디세이 AI 네이티브 과정 수료</h3>
+                <p>우수 성적 이수 (대전정보문화산업진흥원)</p>
+              </article>
+            </li>
+            <li>
+              <article><time>2015.02</time>
+                <h3>공학석사 · 컴퓨터공학</h3>
+                <p>한밭대학교 정보통신전문대학원</p>
+              </article>
+            </li>
+            <li>
+              <article><time>학부</time>
+                <h3>정보전산학</h3>
+                <p>건양대학교</p>
+              </article>
+            </li>
           </ol>
         </div>
       </div>
@@ -223,7 +241,7 @@
 
     <section id="skills" class="skills">
       <div class="container">
-        <h2 class="reveal">심사·컨설팅 영역</h2>
+        <h2 class="reveal">Skills · 심사 영역과 기술 스택</h2>
         <p class="reveal">국제표준을 기준으로 진단하고, 조직 규모에 맞게 조정합니다.</p>
       </div>
       <div class="marquee">
@@ -268,6 +286,12 @@
           <li>교육·코칭</li>
         </ul>
       </div>
+      <div class="container">
+        <h3 class="reveal">개발 기술 스택</h3>
+        <ul class="chips reveal">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>React Native</li><li>Java 17</li><li>Spring Boot</li><li>PostgreSQL</li><li>Firebase</li><li>Git · GitLab</li><li>Redmine · Jira</li>
+        </ul>
+      </div>
       <p class="cta"><a class="button button-dark" href="#contact">문의하기</a></p>
     </section>
 
@@ -281,18 +305,40 @@
         <h3 class="repo-title reveal">개발 프로젝트</h3>
         <p class="section-lead reveal">AI 에이전트와 함께 쓰는 바이브 코딩에 애자일을 적용합니다. 무엇을 만들지는 사용자 스토리로, 끝났는지는 테스트로 정합니다.</p>
         <ol class="flow reveal">
-          <li><h4>사용자 스토리</h4><p>역할·원하는 것·이유와 인수 조건, 우선순위, 스토리 포인트를 정합니다.</p></li>
-          <li><h4>테스트 케이스</h4><p>인수 조건을 Given·When·Then 케이스와 완료 정의(DoD)로 옮깁니다.</p></li>
-          <li><h4>TDD 구현</h4><p>실패하는 테스트를 먼저 확인한 뒤, 통과할 만큼만 AI 에이전트와 구현합니다.</p></li>
-          <li><h4>검토와 병합</h4><p>스토리 단위 브랜치에서 전체 테스트를 통과시키고, 승인은 사람이 합니다.</p></li>
+          <li>
+            <h4>사용자 스토리</h4>
+            <p>역할·원하는 것·이유와 인수 조건, 우선순위, 스토리 포인트를 정합니다.</p>
+          </li>
+          <li>
+            <h4>테스트 케이스</h4>
+            <p>인수 조건을 Given·When·Then 케이스와 완료 정의(DoD)로 옮깁니다.</p>
+          </li>
+          <li>
+            <h4>TDD 구현</h4>
+            <p>실패하는 테스트를 먼저 확인한 뒤, 통과할 만큼만 AI 에이전트와 구현합니다.</p>
+          </li>
+          <li>
+            <h4>검토와 병합</h4>
+            <p>스토리 단위 브랜치에서 전체 테스트를 통과시키고, 승인은 사람이 합니다.</p>
+          </li>
         </ol>
         <article class="dev">
           <h4>PAL · 프로세스 준수·추적성 관리 플랫폼 <span class="card-meta">개발 중</span></h4>
-          <p>심사 현장의 증적 준비 부담을 줄이기 위해 만듭니다. 조직의 프로세스 준수 현황, 프로젝트 계획, 요구–설계–코드–시험 추적성을 하나의 데이터로 제공합니다. A-SPICE SWE.1~6부터 지원합니다. 화면의 데이터는 데모용입니다.</p>
+          <p>심사 현장의 증적 준비 부담을 줄이기 위해 만듭니다. 조직의 프로세스 준수 현황, 프로젝트 계획, 요구–설계–코드–시험 추적성을 하나의 데이터로 제공합니다. A-SPICE SWE.1~6부터
+            지원합니다. 화면의 데이터는 데모용입니다.</p>
           <dl class="case-stats">
-            <div><dt>핵심 사용자 스토리 (199 pt)</dt><dd>38개</dd></div>
-            <div><dt>백엔드·화면 자동화 테스트</dt><dd>430여 개</dd></div>
-            <div><dt>AI 에이전트 역할 (심사·DB·QA·실행)</dt><dd>4개</dd></div>
+            <div>
+              <dt>핵심 사용자 스토리 (199 pt)</dt>
+              <dd>38개</dd>
+            </div>
+            <div>
+              <dt>백엔드·화면 자동화 테스트</dt>
+              <dd>430여 개</dd>
+            </div>
+            <div>
+              <dt>AI 에이전트 역할 (심사·DB·QA·실행)</dt>
+              <dd>4개</dd>
+            </div>
           </dl>
           <figure class="story">
             <blockquote>관리자로서, 사용자와 역할에 따라 볼 수 있는 프로젝트를 제한하고 싶다. 그리하여 소스와 산출물이 권한 없는 사람에게 노출되지 않기를 원한다.</blockquote>
@@ -461,6 +507,16 @@
       </div>
     </section>
 
+    <section id="github" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">GitHub Projects</h2>
+        <p class="section-lead reveal">GitHub API로 불러온 공개 저장소입니다. 언어별로 걸러 볼 수 있습니다.</p>
+        <div id="project-filters" class="filters" role="group" aria-label="언어 필터"></div>
+        <div id="project-status" class="status" aria-live="polite"></div>
+        <div id="project-list" class="card-grid"></div>
+      </div>
+    </section>
+
     <section id="contact" class="section">
       <div class="container narrow">
         <h2 class="section-title reveal">Get in Touch.</h2>
@@ -490,7 +546,10 @@
   <footer class="site-footer">
     <div class="container footer">
       <p>© 2026 김승현</p>
-      <a href="https://github.com/tqetri-ctrl" target="_blank" rel="noopener">GitHub</a>
+      <ul class="social">
+        <li><a href="https://github.com/tqetri-ctrl" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@%ED%8C%9C%ED%8C%9Cfarmfarm" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
     </div>
   </footer>
 
