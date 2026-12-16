@@ -51,7 +51,13 @@ const CASES = [
       ['2차 점검', '같은 기준으로 다시 평가해 개선 폭을 확인'],
     ],
     compare: [['관리 영역', 30, 65, '%'], ['개발 영역', 36, 63, '%'], ['지원 영역', 33, 53, '%'], ['총점 (100점)', 24.8, 60.3, '점']],
-    images: [['projects/audit', '영역별 1차·2차 점검 달성률 막대그래프']],
+    images: [
+      ['outputs/audit-analysis', '과제 분석과 품질 역량 진단 절차 (2024)'],
+      ['outputs/audit-result', '역량 진단 결과와 핵심 품질 요소 (2024)'],
+      ['outputs/audit-check', '2차년도 점검 평가표와 영역별 수준 (2024)'],
+      ['outputs/audit-plan', '분석 결과에 따른 월별 지원 계획 (2024)'],
+      ['outputs/audit-process', '품질 지원 단계별 산출물 체계 (2차년도 착수, 2024)'],
+    ],
   },
   {
     id: 'robot', category: 'ai', badge: 'A사',
@@ -95,7 +101,12 @@ const CASES = [
       ['교육', '관리자·개발자 과정으로 조합하는 7개 모듈의 영상과 슬라이드'],
     ],
     stats: [['3개', '대상 프로세스'], ['22종', '산출물 템플릿'], ['7개', '교육 모듈'], ['15건', 'Q&A 사례']],
-    images: [['projects/guide', '프로세스 테일러링 가이드 표'], ['gallery/g-summary', '프로세스 요약 체계 도식'], ['gallery/g-training', '교육 모듈과 슬라이드']],
+    images: [
+      ['outputs/guide-structure', '3개 프로세스의 가이드 구조'],
+      ['outputs/guide-summary', '프로세스 요약 체계 도식'],
+      ['outputs/guide-tailoring', '과제 규모별 테일러링 가이드'],
+      ['outputs/guide-education', '7개 모듈 교육 콘텐츠'],
+    ],
   },
   {
     id: 'vse', category: 'assess', badge: 'B사',
@@ -161,7 +172,12 @@ const CASES = [
       ['지식 자산화', '회의록·기술 문서·API 가이드를 한곳에서 관리'],
     ],
     compare: [['배포 주기 (주)', 4, 2, '주'], ['팀 협업 만족도 (5점)', 2.5, 4.2, '점']],
-    images: [],
+    images: [
+      ['outputs/agile-backlog', 'Product Backlog에서 Sprint Backlog 도출 (교육 자료)'],
+      ['outputs/agile-done', '완료 정의(DoD) 기준 (교육 자료)'],
+      ['outputs/agile-plan', 'Sprint Planning 절차 (교육 자료)'],
+      ['outputs/agile-sprint', 'Sprint Backlog와 번다운 관리 (교육 자료)'],
+    ],
   },
   {
     id: 'user-testing', category: 'test', badge: 'F사',
@@ -205,7 +221,10 @@ const CASES = [
       ['과제 도출', '표준 프로세스, 도구 체인, 시범 적용의 개선 과제로 연결'],
     ],
     stats: [['31.3점', '착수 시점 가중 총점'], ['47.5점', '가장 높은 영역 중 구현'], ['8.3점', '품질보증'], ['0점', '측정·분석']],
-    images: [['projects/diagnosis', '프로세스별 평가점수와 가중치 진단표']],
+    images: [
+      ['outputs/diagnosis-table', '프로세스별 평가점수와 가중치 진단표'],
+      ['outputs/diagnosis-chart', 'SP 역량 수준 진단 결과'],
+    ],
   },
   {
     id: 'standard', category: 'process', badge: 'XR 기업',
@@ -227,7 +246,11 @@ const CASES = [
       ['가이드·지침', '테일러링을 포함한 가이드 5종'],
     ],
     stats: [['100종', '프로세스 산출물 (목표 20종 이상)'], ['34%', '재사용 비율 향상 (목표 30%)'], ['100%', '요구사항 시험 커버리지'], ['81%', '핵심 모듈 분기 커버리지 (목표 80%)']],
-    images: [['projects/process', 'V 모델 테일러링 그림'], ['gallery/g-sp', 'SP Level 2 표준 프로세스 영역'], ['gallery/g-docs', '산출물 체계 구성표'], ['gallery/g-kpi', '정량 성과지표 표']],
+    images: [
+      ['outputs/standard-outputs', '설명서·양식·가이드 산출물 체계'],
+      ['outputs/standard-flow', '표준 프로세스 구축 절차'],
+      ['outputs/standard-metrics', '정량 성과지표 달성 현황'],
+    ],
   },
   {
     id: 'rollout', category: 'process', badge: 'XR 기업',
@@ -250,7 +273,11 @@ const CASES = [
       ['전사 확산', '교육과 우수사례 발표로 적용 범위 확대'],
     ],
     stats: [['9회', '사내 집중 교육'], ['22시간', '교육 시간'], ['3종', '연계 도구 (Redmine·SVN·정적분석)']],
-    images: [['projects/rollout', '4단계 정착 절차']],
+    images: [
+      ['outputs/rollout-tools', '요구·형상·시험을 연결한 도구 체인'],
+      ['outputs/rollout-project', 'Redmine 기반 일정·자원 관리'],
+      ['outputs/rollout-training', '사내 교육 계획'],
+    ],
   },
   {
     id: 'gap', category: 'assess', badge: '클라우드 기업',
@@ -272,6 +299,10 @@ const CASES = [
       ['교육·시범 적용', '요구공학 등 5개 교육 모듈과 시범 과제 코칭'],
     ],
     stats: [['38%', '착수 전 평균 역량']],
-    images: [['projects/gap', '프로세스별 진단 그래프'], ['gallery/g-guideline', '지침 개발 설계'], ['gallery/g-tools', '지원 도구 환경'], ['gallery/g-edu', '교육과정 설계']],
+    images: [
+      ['outputs/gap-problems', 'SP 2등급 기준 Gap 분석 (제안)'],
+      ['outputs/gap-guideline', '프로세스 지침 개발 설계 (제안)'],
+      ['outputs/gap-tools', '프로세스 수행 지원 환경 구성 (제안)'],
+    ],
   },
 ];
