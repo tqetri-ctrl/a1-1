@@ -42,3 +42,16 @@ test('visibleRepos drops empty and hidden repositories', () => {
   const repos = [{ name: 'a', size: 0 }, { name: 'farmfarm', size: 2 }, { name: 'b', size: 5 }];
   assert.deepEqual(u.visibleRepos(repos).map(({ name }) => name), ['b']);
 });
+
+test('filterCases', () => {
+  const cases = [{ category: 'test' }, { category: 'ai' }, { category: 'test' }];
+  assert.equal(u.filterCases(cases, 'all').length, 3);
+  assert.equal(u.filterCases(cases, 'test').length, 2);
+  assert.equal(u.filterCases(cases, 'none').length, 0);
+});
+
+test('wrapIndex wraps both ways', () => {
+  assert.equal(u.wrapIndex(5, 5), 0);
+  assert.equal(u.wrapIndex(-1, 5), 4);
+  assert.equal(u.wrapIndex(2, 5), 2);
+});

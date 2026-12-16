@@ -23,6 +23,10 @@ const filterByLanguage = (repos, lang) => (lang === 'All' ? repos : repos.filter
 const HIDDEN_REPOS = ['farmfarm'];
 const visibleRepos = (repos) => repos.filter(({ name, size }) => size > 0 && !HIDDEN_REPOS.includes(name));
 
+const filterCases = (cases, category) => (category === 'all' ? cases : cases.filter((item) => item.category === category));
+
+const wrapIndex = (index, length) => ((index % length) + length) % length;
+
 const validateContact = ({ name, email, message }) => {
   const errors = {};
   if (!name.trim()) errors.name = '이름을 입력해 주세요.';
@@ -33,5 +37,5 @@ const validateContact = ({ name, email, message }) => {
 };
 
 if (typeof module !== 'undefined') {
-  module.exports = { escapeHtml, resolveTheme, createCardHTML, getLanguages, filterByLanguage, visibleRepos, validateContact };
+  module.exports = { escapeHtml, resolveTheme, createCardHTML, getLanguages, filterByLanguage, visibleRepos, validateContact, filterCases, wrapIndex };
 }

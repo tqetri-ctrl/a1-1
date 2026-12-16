@@ -17,6 +17,9 @@
   <script src="js/tabs.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/form.js" defer></script>
+  <script src="js/case-data.js" defer></script>
+  <script src="js/cases.js" defer></script>
+  <script src="js/slider.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -181,45 +184,9 @@
     <section id="projects" class="section">
       <div class="container">
         <h2 class="section-title reveal">Consulting &amp; Assessment</h2>
-        <p class="section-lead reveal">수행 자료의 일부입니다. 고객사 정보는 비식별화했습니다. 그림을 누르면 크게 볼 수 있습니다.</p>
-        <div class="card-grid">
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/audit.jpg" target="_blank" rel="noopener"><img src="images/projects/audit.jpg" alt="1차 24.8점에서 2차 60.3점으로 오른 영역별 점검 달성률 막대그래프" loading="lazy"></a>
-            <h3>품질·기술 역량 점검</h3>
-            <p>5G 융합 실감형 훈련 시스템 실증 과제를 점검자로서 평가하고 보완사항을 제시했습니다. 총점이 24.8점에서 60.3점으로 올랐습니다.</p>
-            <p class="card-meta">2023 · 점검 결과 집계를 다시 그린 그래프</p>
-          </article>
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/guide.jpg" target="_blank" rel="noopener"><img src="images/projects/guide.jpg" alt="소규모 과제용 프로세스 테일러링 가이드 표" loading="lazy"></a>
-            <h3>정부 R&amp;D 품질관리 가이드 개발</h3>
-            <p>총괄책임자로 ISO/IEC 29110 기반 가이드, 테일러링 기준, 산출물 템플릿, 교육 콘텐츠를 개발했습니다.</p>
-            <p class="card-meta">2025 · ISO/IEC 29110 · 5338</p>
-          </article>
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/diagnosis.jpg" target="_blank" rel="noopener"><img src="images/projects/diagnosis.jpg" alt="11개 프로세스의 평가점수와 가중치를 정리한 품질역량 진단표" loading="lazy"></a>
-            <h3>품질역량 진단</h3>
-            <p>XR 시스템 개발 기업의 11개 프로세스를 평가점수와 가중치로 정량화해 개선 우선순위를 정했습니다.</p>
-            <p class="card-meta">2020 · SW공학기술 현장적용</p>
-          </article>
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/process.jpg" target="_blank" rel="noopener"><img src="images/projects/process.jpg" alt="요구사항부터 시험까지 추적성을 확보하는 V 모델 테일러링 그림" loading="lazy"></a>
-            <h3>표준 프로세스·테일러링 설계</h3>
-            <p>요구사항부터 시험까지 양방향 추적성을 확보하도록 개발 유형에 맞는 표준 프로세스를 설계했습니다.</p>
-            <p class="card-meta">2020 · SP 인증모델 기반</p>
-          </article>
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/rollout.jpg" target="_blank" rel="noopener"><img src="images/projects/rollout.jpg" alt="초안 작성, 시범 적용, 피드백 반영, 전사 확산으로 이어지는 절차" loading="lazy"></a>
-            <h3>프로세스 정착 컨설팅</h3>
-            <p>초안 작성, 시범 적용, 피드백 반영, 전사 확산의 4단계로 새 프로세스가 실제 업무에 남도록 지원합니다.</p>
-            <p class="card-meta">2020 · 변화관리</p>
-          </article>
-          <article class="card reveal">
-            <a class="card-shot" href="images/projects/gap.jpg" target="_blank" rel="noopener"><img src="images/projects/gap.jpg" alt="프로세스별 역량 수준 진단 결과 막대그래프와 체크리스트를 흐리게 처리한 화면" loading="lazy"></a>
-            <h3>인증 대비 Gap 분석</h3>
-            <p>클라우드 솔루션 기업의 SP 2등급 기준 역량을 진단하고 개선 영역을 도출했습니다.</p>
-            <p class="card-meta">2023 · 체크리스트 내용은 흐림 처리</p>
-          </article>
-        </div>
+        <p class="section-lead reveal">수행 자료의 일부입니다. 고객사 정보는 비식별화했습니다. 카드를 누르면 사례 요약을 볼 수 있습니다.</p>
+        <div id="case-filters" class="filters" role="group" aria-label="사례 분류"></div>
+        <div id="case-grid" class="case-grid"></div>
 
         <h3 class="repo-title reveal">수행 산출물</h3>
         <div class="gallery">
@@ -262,27 +229,51 @@
           <h4>PAL · 프로세스 준수·추적성 관리 플랫폼 <span class="card-meta">개발 중</span></h4>
           <p>심사 현장의 증적 준비 부담을 줄이기 위해 만듭니다. 조직의 프로세스 준수 현황, 프로젝트 계획, 요구–설계–코드–시험 추적성을 하나의 데이터로 제공합니다. A-SPICE SWE.1~6부터 지원합니다. 화면의 데이터는 데모용입니다.</p>
           <p class="card-meta">Java 17 · Spring Boot · PostgreSQL · TypeScript · React</p>
-          <div class="gallery">
-          <figure class="shot reveal">
-            <a href="images/pal/overview.jpg" target="_blank" rel="noopener"><img src="images/pal/overview.jpg" alt="PAL 조직 현황 화면: 프로젝트와 프로세스 영역별 달성률" loading="lazy"></a>
-            <figcaption>조직 준수 현황</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="images/pal/compliance.jpg" target="_blank" rel="noopener"><img src="images/pal/compliance.jpg" alt="PAL 표준 준수 화면: A-SPICE SWE 항목별 증적과 담당" loading="lazy"></a>
-            <figcaption>표준 항목별 증적</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="images/pal/plan.jpg" target="_blank" rel="noopener"><img src="images/pal/plan.jpg" alt="PAL 계획 화면: 단계별 계획과 실적, 지연 표시" loading="lazy"></a>
-            <figcaption>생명주기 계획·지연</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="images/pal/trace.jpg" target="_blank" rel="noopener"><img src="images/pal/trace.jpg" alt="PAL 추적 화면: 요구사항별 문서, 코드, 시험 연결 수" loading="lazy"></a>
-            <figcaption>요구사항 추적</figcaption>
-          </figure>
-          <figure class="shot reveal">
-            <a href="images/pal/exceptions.jpg" target="_blank" rel="noopener"><img src="images/pal/exceptions.jpg" alt="PAL 예외 목록 화면: 기한이 지난 게이트" loading="lazy"></a>
-            <figcaption>예외 목록</figcaption>
-          </figure>
+          <div class="slider" role="group" aria-roledescription="슬라이드" aria-label="PAL 화면">
+            <ul class="slides" tabindex="0">
+              <li class="slide">
+                <figure><img src="images/pal/overview.jpg" alt="PAL 조직 준수 현황 화면" loading="lazy"><figcaption>조직 준수 현황</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/projects.jpg" alt="PAL 할 일과 프로젝트 목록 화면" loading="lazy"><figcaption>할 일과 프로젝트 목록</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/compliance.jpg" alt="PAL 표준 항목별 증적과 담당 화면" loading="lazy"><figcaption>표준 항목별 증적과 담당</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/plan.jpg" alt="PAL 생명주기 계획과 지연 화면" loading="lazy"><figcaption>생명주기 계획과 지연</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/editor.jpg" alt="PAL 계획 템플릿 편집 화면" loading="lazy"><figcaption>계획 템플릿 편집</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/standards.jpg" alt="PAL 표준 항목 화면" loading="lazy"><figcaption>표준 항목</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/standard.jpg" alt="PAL 항목별 증적 승인 화면" loading="lazy"><figcaption>항목별 증적 승인</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/trace.jpg" alt="PAL 요구사항 추적표 화면" loading="lazy"><figcaption>요구사항 추적표</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/requirement.jpg" alt="PAL 요구사항 연결 상세 화면" loading="lazy"><figcaption>요구사항 연결 상세</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/search.jpg" alt="PAL 증적 검색 화면" loading="lazy"><figcaption>증적 검색</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/baselines.jpg" alt="PAL 베이스라인 화면" loading="lazy"><figcaption>베이스라인</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/pal/exceptions.jpg" alt="PAL 예외 목록 화면" loading="lazy"><figcaption>예외 목록</figcaption></figure>
+              </li>
+            </ul>
+            <div class="slide-controls">
+              <button type="button" class="filter-btn" data-prev aria-label="이전 화면">‹ 이전</button>
+              <span class="slide-count"></span>
+              <button type="button" class="filter-btn" data-next aria-label="다음 화면">다음 ›</button>
+              <button type="button" class="filter-btn" data-play></button>
+            </div>
           </div>
         </article>
         <article class="dev">
@@ -290,27 +281,57 @@
           <p>작물 사진 병해충 진단, 음성 일지, 날씨 기반 맞춤 미션, 커뮤니티를 제공하는 모바일 앱입니다. 비공개 저장소에서 운영합니다.</p>
           <p class="card-meta">React Native · Firebase · Gemini</p>
           <p><a href="https://www.youtube.com/@%ED%8C%9C%ED%8C%9Cfarmfarm" target="_blank" rel="noopener">YouTube 채널 보기 →</a></p>
-          <div class="gallery phones">
-          <figure class="shot phone reveal">
-            <a href="images/farmfarm/home.jpg" target="_blank" rel="noopener"><img src="images/farmfarm/home.jpg" alt="팜팜 홈 화면: 오늘의 텃밭 미션과 AI 진단" loading="lazy"></a>
-            <figcaption>홈</figcaption>
-          </figure>
-          <figure class="shot phone reveal">
-            <a href="images/farmfarm/diagnosis.jpg" target="_blank" rel="noopener"><img src="images/farmfarm/diagnosis.jpg" alt="팜팜 AI 병해충 진단 결과 카드" loading="lazy"></a>
-            <figcaption>AI 진단</figcaption>
-          </figure>
-          <figure class="shot phone reveal">
-            <a href="images/farmfarm/mission.jpg" target="_blank" rel="noopener"><img src="images/farmfarm/mission.jpg" alt="팜팜 날씨 기반 미션 추천 화면" loading="lazy"></a>
-            <figcaption>맞춤 미션</figcaption>
-          </figure>
-          <figure class="shot phone reveal">
-            <a href="images/farmfarm/calendar.jpg" target="_blank" rel="noopener"><img src="images/farmfarm/calendar.jpg" alt="팜팜 텃밭 일지 달력 화면" loading="lazy"></a>
-            <figcaption>일지 달력</figcaption>
-          </figure>
-          <figure class="shot phone reveal">
-            <a href="images/farmfarm/guide.jpg" target="_blank" rel="noopener"><img src="images/farmfarm/guide.jpg" alt="팜팜 작물 상세 안내 화면" loading="lazy"></a>
-            <figcaption>작물 안내</figcaption>
-          </figure>
+          <div class="slider phones" role="group" aria-roledescription="슬라이드" aria-label="팜팜 화면">
+            <ul class="slides" tabindex="0">
+              <li class="slide">
+                <figure><img src="images/farmfarm/home.jpg" alt="팜팜 홈 화면" loading="lazy"><figcaption>홈</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/diagnosis.jpg" alt="팜팜 AI 진단 화면" loading="lazy"><figcaption>AI 진단</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/card.jpg" alt="팜팜 진단 리포트 카드 화면" loading="lazy"><figcaption>진단 리포트 카드</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/mission.jpg" alt="팜팜 맞춤 미션 화면" loading="lazy"><figcaption>맞춤 미션</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/calendar.jpg" alt="팜팜 일지 달력 화면" loading="lazy"><figcaption>일지 달력</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/export.jpg" alt="팜팜 PDF 내보내기 화면" loading="lazy"><figcaption>PDF 내보내기</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/crops.jpg" alt="팜팜 내 작물 관리 화면" loading="lazy"><figcaption>내 작물 관리</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/guide-list.jpg" alt="팜팜 작물 꿀팁 목록 화면" loading="lazy"><figcaption>작물 꿀팁 목록</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/guide.jpg" alt="팜팜 작물 안내 화면" loading="lazy"><figcaption>작물 안내</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/mypage.jpg" alt="팜팜 성장 단계 화면" loading="lazy"><figcaption>성장 단계</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/terms.jpg" alt="팜팜 용어 사전 화면" loading="lazy"><figcaption>용어 사전</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/language.jpg" alt="팜팜 4개 언어 설정 화면" loading="lazy"><figcaption>4개 언어 설정</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/theme.jpg" alt="팜팜 테마·단위 설정 화면" loading="lazy"><figcaption>테마·단위 설정</figcaption></figure>
+              </li>
+              <li class="slide">
+                <figure><img src="images/farmfarm/alarm.jpg" alt="팜팜 미션 알림 설정 화면" loading="lazy"><figcaption>미션 알림 설정</figcaption></figure>
+              </li>
+            </ul>
+            <div class="slide-controls">
+              <button type="button" class="filter-btn" data-prev aria-label="이전 화면">‹ 이전</button>
+              <span class="slide-count"></span>
+              <button type="button" class="filter-btn" data-next aria-label="다음 화면">다음 ›</button>
+              <button type="button" class="filter-btn" data-play></button>
+            </div>
           </div>
         </article>
 
@@ -341,6 +362,11 @@
       </div>
     </section>
   </main>
+
+  <dialog id="case-dialog" class="case-dialog" aria-labelledby="case-title">
+    <div class="case-bar"><button type="button" class="filter-btn" data-close>✕ 닫기</button></div>
+    <div id="case-body" class="case-body"></div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer">
