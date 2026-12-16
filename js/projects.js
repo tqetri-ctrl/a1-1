@@ -40,7 +40,7 @@ const renderProjects = () => {
 };
 
 async function loadProjects() {
-  if (projectState.status === 'loading') return;
+  if (projectState.status === 'loading') return; // 진행 중이면 다시 요청하지 않는다 (인증 없는 호출은 시간당 60회 제한)
   projectState.status = 'loading';
   renderProjects();
 
