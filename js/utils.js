@@ -5,11 +5,14 @@ const escapeHtml = (value) =>
 const resolveTheme = (stored, prefersDark) =>
   stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
 
+// GitHub에 설명을 적지 않은 저장소에만 쓴다
+const REPO_DESCRIPTIONS = { 'a1-2': '영화·드라마의 별점과 감상을 남기는 감상 기록 웹앱 (React·Supabase)' };
+
 const createCardHTML = (repo) => {
   const { name, description, language, stargazers_count: stars, html_url: url } = repo;
   return `<article class="card reveal">
     <h3>${escapeHtml(name)}</h3>
-    <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+    <p>${escapeHtml(description || REPO_DESCRIPTIONS[name] || '설명이 없습니다.')}</p>
     <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ★ ${Number(stars)}</p>
     <a href="${escapeHtml(url)}" target="_blank" rel="noopener">GitHub 보기 →</a>
   </article>`;
@@ -30,9 +33,11 @@ const getLanguages = (repos) => ['All', ...new Set(repos.map(({ language }) => l
 
 const filterByLanguage = (repos, lang) => (lang === 'All' ? repos : repos.filter(({ language }) => language === lang));
 
-// 과정 실습 저장소까지 늘어놓지 않고 대표 저장소만 보인다. 비어 있으면(size 0) 뺀다
-const FEATURED_REPOS = ['sinwoo', 'mi3', 'a1-1'];
-const visibleRepos = (repos) => repos.filter(({ name, size }) => size > 0 && FEATURED_REPOS.includes(name));
+// 비어 있는 저장소(size 0)는 목록에서 뺀다
+const visibleRepos = (repos) => repos.filter(({ size }) => size > 0);
+
+// 앞에서부터 count개만 보이고, 남은 개수는 "더 보기" 버튼에 쓴다
+const pageRepos = (repos, count) => ({ items: repos.slice(0, count), rest: Math.max(repos.length - count, 0) });
 
 const filterCases = (cases, category) => (category === 'all' ? cases : cases.filter((item) => item.category === category));
 
@@ -48,5 +53,5 @@ const validateContact = ({ name, email, message }) => {
 };
 
 if (typeof module !== 'undefined') {
-  module.exports = { escapeHtml, resolveTheme, createCardHTML, featuredCardHTML, getLanguages, filterByLanguage, visibleRepos, validateContact, filterCases, wrapIndex };
+  module.exports = { escapeHtml, resolveTheme, createCardHTML, featuredCardHTML, getLanguages, filterByLanguage, visibleRepos, pageRepos, validateContact, filterCases, wrapIndex };
 }

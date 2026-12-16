@@ -200,7 +200,7 @@ repos.map(({ name }) => `<li>${name}</li>`); // 문자열 세 개
 repos.forEach(({ name }) => console.log(name)); // 반환값 없이 하나씩 실행
 ```
 
-저장소 영역은 두 메서드를 이어 씁니다. `filter`는 **개수를 줄이고 항목은 그대로** 두며, `map`은 **개수는 그대로 두고 항목의 형태를 바꿉니다.** 저장소가 7개이고 JavaScript가 1개라면 `filter`가 1개를 남기고, `map`이 그 1개를 카드 문자열로 바꾼 뒤 `join('')`으로 합칩니다.
+저장소 영역은 두 메서드를 이어 씁니다. 비어 있지 않은 공개 저장소를 6개씩 보여 주고, "더 보기"를 누르면 6개를 더 보여 줍니다. `filter`는 **개수를 줄이고 항목은 그대로** 두며, `map`은 **개수는 그대로 두고 항목의 형태를 바꿉니다.** 저장소가 7개이고 JavaScript가 1개라면 `filter`가 1개를 남기고, `map`이 그 1개를 카드 문자열로 바꾼 뒤 `join('')`으로 합칩니다.
 
 ```js
 listBox.innerHTML = filterByLanguage(repos, filter).map(createCardHTML).join('');
@@ -220,7 +220,7 @@ renderProjects();
 try {
   const response = await fetch(REPOS_URL);
   if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-  const repos = visibleRepos(await response.json()); // FEATURED_REPOS에 적은 대표 저장소만 남긴다
+  const repos = visibleRepos(await response.json());
   projectState.repos = repos;
   projectState.status = repos.length ? 'success' : 'empty';
 } catch (error) {

@@ -22,6 +22,12 @@ test('createCardHTML escapes and fills blanks', () => {
   assert.ok(html.includes('설명이 없습니다'));
 });
 
+test('createCardHTML fills a known repository description, GitHub one wins', () => {
+  const base = { ...repo, name: 'a1-2' };
+  assert.ok(u.createCardHTML(base).includes('감상 기록'));
+  assert.ok(u.createCardHTML({ ...base, description: 'GitHub 설명' }).includes('GitHub 설명'));
+});
+
 test('language filter', () => {
   const repos = [{ language: 'CSS' }, { language: null }, { language: 'CSS' }];
   assert.deepEqual(u.getLanguages(repos), ['All', 'CSS']);
@@ -38,9 +44,15 @@ test('validateContact', () => {
   assert.deepEqual(u.validateContact({ name: 'n', email: 'a@b.com', message: 'm' }), {});
 });
 
-test('visibleRepos keeps only non-empty featured repositories', () => {
-  const repos = [{ name: 'a1-2', size: 3 }, { name: 'sinwoo', size: 5 }, { name: 'mi3', size: 0 }, { name: 'a1-1', size: 2 }];
-  assert.deepEqual(u.visibleRepos(repos).map(({ name }) => name), ['sinwoo', 'a1-1']);
+test('visibleRepos drops empty repositories', () => {
+  const repos = [{ name: 'a', size: 0 }, { name: 'b', size: 2 }];
+  assert.deepEqual(u.visibleRepos(repos).map(({ name }) => name), ['b']);
+});
+
+test('pageRepos returns the first items and how many are left', () => {
+  const repos = [1, 2, 3, 4, 5, 6, 7, 8];
+  assert.deepEqual(u.pageRepos(repos, 6), { items: [1, 2, 3, 4, 5, 6], rest: 2 });
+  assert.deepEqual(u.pageRepos(repos, 12), { items: repos, rest: 0 });
 });
 
 test('filterCases', () => {
