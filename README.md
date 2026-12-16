@@ -3,7 +3,7 @@
 SPICE 선임심사원·SW 품질 컨설턴트의 심사·컨설팅 실적을 소개하는 반응형 1페이지 웹사이트입니다.
 
 - 저장소: https://github.com/tqetri-ctrl/a1-1
-- 배포 URL: https://tqetri-ctrl.github.io/a1-1/ (배포 전)
+- 배포 URL: https://tqetri-ctrl.github.io/a1-1/
 - 디자인 참고: patrykbarnas.com의 구성 방식(어두운 배경, 중앙 인사말, 이력 타임라인, 기술 띠). 글·이미지·코드는 새로 작성했습니다.
 
 ## 사용 기술
@@ -37,4 +37,6 @@ node --test
 
 ## 스크린샷
 
-배포 후 `images/screenshots/`에 데스크톱, 모바일, 다크 모드 화면을 추가합니다.
+| 데스크톱 | 다크 모드 | 모바일 |
+|---|---|---|
+| ![데스크톱 첫 화면](images/screenshots/desktop.png) | ![다크 모드 소개 영역](images/screenshots/dark.png) | ![모바일 첫 화면](images/screenshots/mobile.png) |
