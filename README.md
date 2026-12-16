@@ -43,6 +43,21 @@ images/             프로필, 사례 표지, 산출물, 화면 캡처
 tests/              utils.js 단위 테스트
 ```
 
+| 파일 | 맡는 일 | 주요 함수·데이터 | 화면 요소 |
+|---|---|---|---|
+| `utils.js` | 화면과 무관한 계산 | `validateContact`, `filterCases`, `createCardHTML`, `resolveTheme` | 없음 |
+| `theme.js` | 테마 전환과 저장 | `themeState`, `renderTheme` | `#theme-toggle` |
+| `nav.js` | 메뉴, 스크롤 반응 | `navState`, `renderMenu`, `handleScroll` | `.site-header`, `#nav-menu`, `#scroll-top` |
+| `reveal.js` | 등장 효과, 타이핑 | `observeReveal` | `.reveal`, `#typing-target` |
+| `tabs.js` | 이력 탭 | `tabState`, `renderTabs` | `.tabs` |
+| `projects.js` | 저장소 요청과 표시 | `loadProjects`, `renderProjects` | `#github` |
+| `form.js` | 입력 검증과 전송 | `formState`, `renderForm`, `sendMessage` | `#contact-form` |
+| `case-data.js` | 사례 내용만 보관 | `CASES`, `CASE_CATEGORIES` | 없음 |
+| `cases.js` | 사례 목록과 상세 | `renderCases`, `renderCaseDetail` | `#case-grid`, `#case-dialog` |
+| `slider.js` | 화면 슬라이드 | `goTo`, `render` | `.slider` |
+
+스크립트는 `defer`로 적은 순서대로 실행됩니다. 다른 파일이 쓰는 `utils.js`를 맨 앞에, `case-data.js`는 이를 읽는 `cases.js`보다 앞에 둡니다.
+
 HTML은 구조, CSS는 모양, JavaScript는 동작만 맡습니다. JavaScript는 기능별로 한 파일씩 나눠, 다크 모드를 고칠 때는 `theme.js`만 열면 됩니다. 화면을 건드리지 않는 계산은 `utils.js`에 모아 브라우저 없이 테스트합니다.
 
 ## 실행과 테스트
@@ -89,6 +104,20 @@ node --test
 | 자격·강의 | 한 열 | 두 열 | 두 열 |
 | 큰 제목 | 2.2rem | 3.2rem | 4rem |
 
+화면으로 보면 다음과 같습니다. 카드 열 수는 사례 카드 기준입니다.
+
+```text
+모바일 (375px)          태블릿 (768px)                데스크톱 (1024px 이상)
++------------------+    +------------------------+    +--------------------------------+
+| 로고      ☾  ☰  |    | 로고     메뉴 5개   ☾ |    | 로고         메뉴 5개       ☾ |
++------------------+    +------------------------+    +--------------------------------+
+|      [사진]      |    | [사진]  | 소개 글      |    | [사진]   |    소개 글           |
+|      소개 글     |    +------------------------+    +--------------------------------+
+|      [카드]      |    | [카드]     [카드]      |    | [카드]     [카드]     [카드]   |
+|      [카드]      |    | [카드]     [카드]      |    | [카드]     [카드]     [카드]   |
++------------------+    +------------------------+    +--------------------------------+
+```
+
 카드 목록은 `auto-fit` 그리드라서 별도 미디어 쿼리 없이 너비에 따라 열 수가 바뀝니다.
 
 ```css
@@ -105,13 +134,14 @@ node --test
 
 `div`는 뜻이 없지만 시맨틱 태그는 영역의 역할을 알려 줍니다. 화면 읽기 도구는 이를 이용해 원하는 영역으로 바로 이동하고, 검색 엔진은 본문을 구분합니다. 코드를 읽는 사람도 구조를 빨리 파악합니다.
 
-| 태그 | 기준 | 이 페이지에서 |
-|---|---|---|
-| `header` + `nav` | 머리글과 이동 메뉴 | 로고, 앵커 링크, 테마·메뉴 버튼 |
-| `main` | 페이지에 하나뿐인 본문 | Hero부터 Contact까지 |
-| `section` | 제목이 있는 주제 단위 | About, Skills, Projects 등 |
-| `article` | 떼어 내어 읽어도 뜻이 통하는 것 | 저장소 카드, 사례 카드, 경력 항목 |
-| `footer` | 저작권과 외부 링크 | GitHub, YouTube |
+| 태그 | 기준 | 이 페이지에서 | 선택한 이유 |
+|---|---|---|---|
+| `header` | 페이지의 머리글 | 상단 고정 영역 | 모든 화면에 공통인 로고와 도구를 본문과 구분합니다 |
+| `nav` | 주요 이동 링크 묶음 | 앵커 링크 5개 | 화면 읽기 도구가 "메뉴"로 알려 주고 바로 건너갈 수 있습니다 |
+| `main` | 페이지에 하나뿐인 본문 | Hero부터 Contact까지 | 반복되는 머리글을 건너뛰고 본문으로 이동할 기준이 됩니다 |
+| `section` | 제목이 있는 주제 단위 | About, Skills, Projects 등 | 메뉴의 링크와 한 구획씩 짝이 됩니다 |
+| `article` | 떼어 내어 읽어도 뜻이 통하는 것 | 저장소 카드, 사례 카드, 경력 항목 | 카드 하나가 제목·내용·링크를 갖춘 완결된 단위입니다 |
+| `footer` | 저작권과 외부 링크 | GitHub, YouTube | 본문이 아닌 부가 정보임을 나타냅니다 |
 
 **`section`과 `article`의 차이:** `section`은 페이지의 흐름 속에서 한 주제를 묶는 단위라 앞뒤 맥락이 필요합니다. `article`은 그 하나만 떼어 다른 곳에 옮겨도 뜻이 통합니다. 예를 들어 "Projects"는 페이지의 한 구획이므로 `section`이고, 그 안의 사례 카드 하나는 제목·요약·링크를 갖춘 완결된 글이므로 `article`입니다.
 
@@ -147,6 +177,8 @@ themeButton.addEventListener('click', () => { /* 상태 변경 → 렌더 */ });
 - 위임을 쓴 곳: 상세 화면(`#case-dialog`)은 사례를 열 때마다 안의 내용이 새로 만들어집니다. 그래서 `dialog`에 `click`을 한 번만 연결하고, `target.closest('[data-close]')`, `closest('[data-sheet]')`로 닫기·문서 넘기기를 구분합니다.
 - 내용 변경: 글자만 바꿀 때는 `textContent`, 태그를 만들 때는 `innerHTML`, 모양을 바꿀 때는 `classList`의 `add`·`remove`·`toggle`을 씁니다.
 
+**폼의 에러 포커스:** 제출했는데 잘못된 값이 있으면 첫 번째 오류 필드로 `focus()`를 옮깁니다. 키보드 사용자가 고칠 곳을 바로 찾을 수 있습니다. 에러 문구는 `aria-describedby`로 입력란과 연결했습니다.
+
 ### 4. 화살표 함수, 구조분해 할당, 배열 메서드
 
 | 문법 | 왜 쓰나 | 예 |
@@ -157,6 +189,16 @@ themeButton.addEventListener('click', () => { /* 상태 변경 → 렌더 */ });
 | `map` | 배열을 같은 길이의 새 배열로 바꿉니다 | 저장소 데이터 → 카드 HTML |
 | `filter` | 조건에 맞는 것만 고릅니다 | `visibleRepos`, `filterByLanguage`, `filterCases` |
 | `forEach` | 결과 배열 없이 순회합니다 | 버튼마다 이벤트 연결, 탭 상태 갱신 |
+
+세 메서드를 저장소 3개로 비교하면 다음과 같습니다.
+
+```js
+const repos = [{ name: 'a', size: 5 }, { name: 'b', size: 0 }, { name: 'c', size: 2 }];
+
+repos.filter(({ size }) => size > 0);       // a, c 두 개 (빈 저장소 b 제외)
+repos.map(({ name }) => `<li>${name}</li>`); // 문자열 세 개
+repos.forEach(({ name }) => console.log(name)); // 반환값 없이 하나씩 실행
+```
 
 저장소 영역은 두 메서드를 이어 씁니다. `filter`는 **개수를 줄이고 항목은 그대로** 두며, `map`은 **개수는 그대로 두고 항목의 형태를 바꿉니다.** 저장소가 7개이고 JavaScript가 1개라면 `filter`가 1개를 남기고, `map`이 그 1개를 카드 문자열로 바꾼 뒤 `join('')`으로 합칩니다.
 
@@ -205,9 +247,7 @@ renderProjects();
 
 인증 없이 호출하면 IP당 1시간에 60번까지만 허용됩니다. 넘으면 403이 오고 에러 화면이 나옵니다.
 
-**중복 요청 방지:** `loadProjects`는 `status`가 `loading`이면 바로 끝냅니다. 요청이 진행 중일 때 다시 호출해도 두 번 보내지 않습니다. 끝난 뒤의 "다시 시도"는 새 요청이므로 한도에 포함됩니다.
-
-**폼의 에러 포커스:** 제출했는데 잘못된 값이 있으면 첫 번째 오류 필드로 `focus()`를 옮깁니다. 키보드 사용자가 고칠 곳을 바로 찾을 수 있습니다. 에러 문구는 `aria-describedby`로 입력란과 연결했습니다.
+**중복 요청 방지:** `loadProjects`는 `status`가 `loading`이면 바로 끝냅니다. 요청이 진행 중일 때 다시 호출해도 두 번 보내지 않습니다. 끝난 뒤의 "다시 시도"는 새 요청이므로 한도에 포함됩니다. 자동 재시도는 하지 않고, 버튼을 누를 때만 한 번 요청해 한도를 아낍니다. 누르는 간격은 제한하지 않습니다.
 
 ### 6. 이벤트 → 상태 → 렌더링
 
@@ -238,6 +278,15 @@ const renderMenu = () => {
 
 - **저장소:** `loading` → 스피너, `success` → 카드, `error` → 안내와 재시도 버튼
 - **문의 폼:** `sending` → 버튼 잠금, `success` → 입력란 비움, `error` → 입력값 유지
+
+문의 폼을 예로 들면, 상태가 바뀔 때마다 `renderForm`이 다음처럼 화면을 갱신합니다.
+
+| 순서 | 사건 | `formState.status` | `renderForm`이 바꾸는 DOM |
+|---|---|---|---|
+| 1 | 입력 중 | `idle` | 에러 문구의 `textContent`, 입력란의 `input-invalid` 클래스 |
+| 2 | 올바른 값으로 제출 | `sending` | 버튼 `disabled`, 입력란 `readOnly`, "보내는 중입니다..." |
+| 3-1 | 응답 성공 | `success` | 입력란 비움, "메시지가 전송되었습니다." |
+| 3-2 | 응답 실패 | `error` | 입력값 유지, 빨간 실패 안내 |
 
 다크 모드를 예로 들면 다음과 같습니다.
 
