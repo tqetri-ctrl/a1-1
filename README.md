@@ -53,7 +53,7 @@ tests/              utils.js 단위 테스트
 | `projects.js` | 저장소 요청과 표시 | `loadProjects`, `renderProjects` | `#github` |
 | `form.js` | 입력 검증과 전송 | `formState`, `renderForm`, `sendMessage` | `#contact-form` |
 | `case-data.js` | 사례 내용만 보관 | `CASES`, `CASE_CATEGORIES` | 없음 |
-| `cases.js` | 사례 목록과 상세 | `renderCases`, `renderCaseDetail` | `#case-grid`, `#case-dialog` |
+| `cases.js` | 대표 사례, 사례 목록과 상세 | `FEATURED_CASES`, `renderCases`, `renderCaseDetail` | `#featured-list`, `#case-grid`, `#case-dialog` |
 | `slider.js` | 화면 슬라이드 | `goTo`, `render` | `.slider` |
 
 스크립트는 `defer`로 적은 순서대로 실행됩니다. 다른 파일이 쓰는 `utils.js`를 맨 앞에, `case-data.js`는 이를 읽는 `cases.js`보다 앞에 둡니다.
@@ -72,7 +72,7 @@ node --test
 
 | 요구 사항 | 구현 |
 |---|---|
-| 섹션 | Hero, About, Skills, Projects, GitHub Projects, Contact, Footer |
+| 섹션 | Hero, 대표 사례, About, Skills, Projects, GitHub Projects, Contact, Footer |
 | 시맨틱 태그 | `header` `nav` `main` `section` `article` `footer` |
 | CSS 변수, 다크 변수 | `:root`, `[data-theme="dark"]` |
 | 레이아웃 | 네비게이션은 Flexbox, 카드는 Grid `auto-fit` + `minmax` |

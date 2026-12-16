@@ -3,6 +3,8 @@ const caseFilters = document.querySelector('#case-filters');
 const caseDialog = document.querySelector('#case-dialog');
 const caseBody = document.querySelector('#case-body');
 const caseState = { category: 'all', openedByClick: false };
+const featuredList = document.querySelector('#featured-list');
+const FEATURED_CASES = ['audit', 'guide', 'standard'];
 
 const caseCardHTML = ({ id, badge, tags, title, summary }) => `<article class="case-card">
   <a href="#case/${id}">
@@ -93,9 +95,11 @@ caseFilters.addEventListener('click', ({ target }) => {
   renderCases();
   caseFilters.querySelector(`[data-category="${caseState.category}"]`).focus();
 });
-caseGrid.addEventListener('click', ({ target }) => {
-  if (target.closest('a')) caseState.openedByClick = true;
-});
+[caseGrid, featuredList].forEach((list) =>
+  list.addEventListener('click', ({ target }) => {
+    if (target.closest('a')) caseState.openedByClick = true;
+  }),
+);
 caseDialog.addEventListener('click', ({ target }) => {
   if (target.closest('[data-close]')) caseDialog.close();
   const stack = target.closest('.stack');
@@ -115,5 +119,7 @@ caseDialog.addEventListener('close', () => {
 });
 window.addEventListener('hashchange', renderCaseDetail);
 
+featuredList.innerHTML = FEATURED_CASES.map((id) => featuredCardHTML(CASES.find((item) => item.id === id))).join('');
+observeReveal(featuredList.querySelectorAll('.reveal'));
 renderCases();
 renderCaseDetail();

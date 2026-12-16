@@ -50,6 +50,15 @@ test('filterCases', () => {
   assert.equal(u.filterCases(cases, 'none').length, 0);
 });
 
+test('featuredCardHTML shows problem, action and result with a detail link', () => {
+  const html = u.featuredCardHTML({ id: 'audit', title: '<점검>', meta: '2023',
+    highlight: { problem: '문제 글', action: '한 일 글', result: '결과 글' } });
+  assert.ok(html.includes('href="#case/audit"'));
+  assert.ok(html.includes('&lt;점검&gt;'));
+  assert.ok(html.indexOf('문제 글') < html.indexOf('한 일 글'));
+  assert.ok(html.indexOf('한 일 글') < html.indexOf('결과 글'));
+});
+
 test('wrapIndex wraps both ways', () => {
   assert.equal(u.wrapIndex(5, 5), 0);
   assert.equal(u.wrapIndex(-1, 5), 4);

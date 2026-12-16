@@ -15,6 +15,17 @@ const createCardHTML = (repo) => {
   </article>`;
 };
 
+const featuredCardHTML = ({ id, title, meta, highlight: { problem, action, result } }) => `<article class="card featured-card reveal">
+    <p class="card-meta">${escapeHtml(meta)}</p>
+    <h3>${escapeHtml(title)}</h3>
+    <dl>
+      <dt>문제</dt><dd>${escapeHtml(problem)}</dd>
+      <dt>내가 한 일</dt><dd>${escapeHtml(action)}</dd>
+      <dt>결과</dt><dd class="featured-result">${escapeHtml(result)}</dd>
+    </dl>
+    <a href="#case/${escapeHtml(id)}">사례 자세히 보기 →</a>
+  </article>`;
+
 const getLanguages = (repos) => ['All', ...new Set(repos.map(({ language }) => language).filter(Boolean))];
 
 const filterByLanguage = (repos, lang) => (lang === 'All' ? repos : repos.filter(({ language }) => language === lang));
@@ -37,5 +48,5 @@ const validateContact = ({ name, email, message }) => {
 };
 
 if (typeof module !== 'undefined') {
-  module.exports = { escapeHtml, resolveTheme, createCardHTML, getLanguages, filterByLanguage, visibleRepos, validateContact, filterCases, wrapIndex };
+  module.exports = { escapeHtml, resolveTheme, createCardHTML, featuredCardHTML, getLanguages, filterByLanguage, visibleRepos, validateContact, filterCases, wrapIndex };
 }
